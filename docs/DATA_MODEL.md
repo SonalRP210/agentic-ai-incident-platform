@@ -14,7 +14,7 @@ Investigation 1 ── * Evidence
 
 | Entity | Fields |
 |---|---|
-| `Investigation` | `id` (`inv_` + ULID), `request` (record), `status`, `outcome`, `modelProvider`, `modelId`, `promptVersion`, `failure`, `createdAt`, `startedAt`, `completedAt`, `usage` |
+| `Investigation` | `id` (`inv_` + random UUID hex), `correlationId`, `request` (record), `status`, `outcome`, `modelProvider`, `modelId`, `promptVersion`, `failure`, `createdAt`, `startedAt`, `completedAt`, `usage` |
 | `Evidence` | `id` (`EV-n`, unique per investigation), `investigationId`, `tool`, `source`, `collectedAt`, `arguments` (sanitized), `payload` (sanitized, ≤ 8 KB), `summary`, `truncated` |
 | `Hypothesis` | `rank`, `cause`, `category` (enum, see below), `rationale`, `evidenceIds[]`, `uncertainty` (LOW/MEDIUM/HIGH), `wouldChangeMyMind` |
 | `Recommendation` | `action`, `relatedHypothesis`, `risk` (LOW/MEDIUM/HIGH) |

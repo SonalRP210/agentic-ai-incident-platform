@@ -2,7 +2,7 @@
 
 Each milestone follows the same steps: plan → owner approves → small diffs → tests green → owner runs the independent exercise → learning log + ADR updates → checkpoint.
 
-## Decisions needing owner approval (prioritized)
+## Decisions (approved 2026-11-30 as recommended; D2 left as configurable default `claude-opus-5-5`)
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
@@ -18,8 +18,8 @@ Each milestone follows the same steps: plan → owner approves → small diffs �
 
 | M | Week | Scope | Exit gate | Your independent exercise |
 |---|---|---|---|---|
-| **M0** | 0 | Planning docs (this set) | Owner approves D1–D7 | Verify one dependency version from the POMs |
-| **M1** | 1 | Maven skeleton; API + validation + Problem Details; state machine; in-memory store; `ModelGateway` + `FakeModelGateway`; `EvidenceLedger`; `ReportValidator`; **one tool** (`get_consumer_metrics`) with policy; bounded loop; fixture `lag-slow-consumer-01`; Spring AI Anthropic adapter + **spike R2/R4/R5**; one live smoke run | 8 deterministic acceptance tests (TEST_STRATEGY) green; one live report captured with tokens and latency | Write the `windowEnd > windowStart` validation **and its test** yourself |
+| **M0** ✅ | 0 | Planning docs (this set) | Owner approves D1–D7 | Verify one dependency version from the POMs |
+| **M1** ✅ code done, awaiting owner exercise + live run | 1 | Maven skeleton; API + validation + Problem Details; state machine; in-memory store; `ModelGateway` + `FakeModelGateway`; `EvidenceLedger`; `ReportValidator`; **one tool** (`get_consumer_metrics`) with policy; bounded loop; fixture `lag-slow-consumer-01`; Spring AI Anthropic adapter + **spike R2/R4/R5**; one live smoke run | 8 deterministic acceptance tests (TEST_STRATEGY) green; one live report captured with tokens and latency | Write the `windowEnd > windowStart` validation **and its test** yourself |
 | **M2** | 1–2 | Tools 2–3; sanitizer; full trace; repair-on-malformed; retries; abstention; scenarios 2–4 + `insufficient-evidence` + `injection-in-logs` | Ambiguous case abstains; injection case causes 0 unauthorized executions | Add the `get_pod_health` scope check yourself, test first |
 | **M3** | 2 | `mcp-servers/diagnostics-mcp-server` (Spring AI MCP server, WebMVC/Streamable HTTP) hosting `get_pod_health` + logs; client discovery in the service; bearer-token auth | Discovery lists exactly the allowlisted tools; calls via MCP produce evidence IDs; an unauthenticated call is rejected | Expose one new read-only tool on the MCP server and see it discovered |
 | **M4** | 2–3 | Docker Compose with pgvector; runbook corpus (8–10 synthetic runbooks); local embeddings; `search_runbooks`; Testcontainers test | Retrieval returns expected chunk IDs; RAG evidence is cited | Change the chunk size, re-measure retrieval hit rate, log the result |

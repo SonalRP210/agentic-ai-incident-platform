@@ -54,7 +54,8 @@ Responses:
 
 ```json
 {
-  "investigationId": "inv_01J…",
+  "investigationId": "inv_06613390b97148f480683a8d36a056db",
+  "correlationId": "demo-123",
   "status": "COMPLETED",
   "outcome": "ROOT_CAUSE_IDENTIFIED",
   "request": { "...": "echo of the submitted request" },
@@ -74,7 +75,7 @@ Responses:
   ],
   "missingEvidence": ["Deployment history for event-consumer"],
   "evidence": [
-    { "id": "EV-1", "tool": "get_consumer_metrics", "source": "fixture:lag-slow-consumer-01/metrics.json", "collectedAt": "…", "summary": "…sanitized…", "truncated": false }
+    { "id": "EV-1", "tool": "get_consumer_metrics", "source": "fixture:lag-slow-consumer-01/metrics.json", "collectedAt": "…", "summary": "…", "payload": "{…tool data as JSON text, ≤ 8 KB…}", "truncated": false }
   ],
   "validationIssues": [ { "code": "UNKNOWN_EVIDENCE_REF", "detail": "EV-9 cited by hypothesis 2; removed" } ],
   "review": { "status": "PENDING" },
