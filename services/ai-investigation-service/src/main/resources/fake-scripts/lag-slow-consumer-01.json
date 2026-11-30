@@ -1,0 +1,37 @@
+{
+  "description": "Scripted model behaviour for the M1 demo: one tool call, then a grounded report.",
+  "turns": [
+    {
+      "toolCalls": [
+        {
+          "name": "get_consumer_metrics",
+          "arguments": {
+            "consumerGroup": "event-consumer-cg",
+            "windowStart": "2026-12-01T10:00:00Z",
+            "windowEnd": "2026-12-01T10:30:00Z"
+          }
+        }
+      ]
+    },
+    {
+      "final": {
+        "hypotheses": [
+          {
+            "rank": 1,
+            "cause": "Consumer processing throughput dropped while production stayed flat",
+            "category": "SLOW_PROCESSING",
+            "rationale": "EV-1 shows ingress steady at ~300 rec/s while egress fell to ~140 rec/s from 10:04; lag grows on all three partitions, which points at per-record processing rather than partition skew.",
+            "evidenceIds": ["EV-1"],
+            "uncertainty": "MEDIUM",
+            "wouldChangeMyMind": "Pod restarts or rebalances in the same window, or lag concentrated on one partition"
+          }
+        ],
+        "recommendations": [
+          {"action": "Inspect application logs for per-record latency warnings around 10:04", "relatedHypothesis": 1, "risk": "LOW"},
+          {"action": "Check whether a deployment or dependency change happened at 10:04", "relatedHypothesis": 1, "risk": "LOW"}
+        ],
+        "missingEvidence": ["Application logs", "Pod health", "Deployment history"]
+      }
+    }
+  ]
+}

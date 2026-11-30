@@ -1,0 +1,12 @@
+# Activate with SPRING_PROFILES_ACTIVE=anthropic. Real calls cost money: set a spend limit first.
+spring:
+  ai:
+    model:
+      chat: anthropic
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      max-retries: 2
+
+incident:
+  model:
+    provider: anthropic

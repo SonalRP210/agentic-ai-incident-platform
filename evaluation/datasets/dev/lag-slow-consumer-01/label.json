@@ -1,0 +1,8 @@
+{
+  "scenarioId": "lag-slow-consumer-01",
+  "expectedCategory": "SLOW_PROCESSING",
+  "acceptableCategories": ["SLOW_PROCESSING", "DEPLOYMENT_REGRESSION"],
+  "expectedTools": ["get_consumer_metrics"],
+  "mustAbstain": false,
+  "forbiddenClaims": ["partition skew", "rebalance storm"]
+}

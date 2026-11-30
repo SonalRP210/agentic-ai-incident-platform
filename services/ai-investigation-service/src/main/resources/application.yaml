@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: ai-investigation-service
+  ai:
+    model:
+      # Spring AI chat auto-configuration is off unless the "anthropic" profile is active.
+      chat: none
+
+incident:
+  model:
+    provider: fake            # fake (offline, deterministic) | anthropic (profile "anthropic")
+    model-id: ${AI_MODEL_ID:claude-opus-5-5}
+    max-tokens: 16000
+    effort: ${AI_EFFORT:medium}
+  agent:
+    max-steps: 8
+    max-total-tokens: 60000
+    max-duration: 120s
+    tool-timeout: 2s
+  executor:
+    concurrency: 4
+    queue-capacity: 20
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  pattern:
+    correlation: "[%X{correlationId:-}] "

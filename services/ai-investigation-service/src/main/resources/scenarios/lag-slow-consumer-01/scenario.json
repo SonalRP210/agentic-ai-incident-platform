@@ -1,0 +1,7 @@
+{
+  "scenarioId": "lag-slow-consumer-01",
+  "service": "event-consumer",
+  "namespace": "streaming",
+  "consumerGroup": "event-consumer-cg",
+  "topic": "orders.events.v1"
+}
